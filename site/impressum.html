@@ -14,7 +14,7 @@
 </head>
 <body>
 <a class="springen" href="#inhalt">Zum Inhalt springen</a>
-<div class="sw-tool sw-banner" style="position:sticky;top:0;z-index:2147482998;background:#1F3A68;color:#fff;font:600 14px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));display:flex;gap:10px 16px;align-items:center;justify-content:space-between"><span><b>Entwurf</b> für Gartenbau Brandmeier · noch nicht öffentlich</span></div>
+<div class="sw-tool sw-banner"><span><b>Entwurf</b> für Gartenbau Brandmeier · noch nicht öffentlich</span></div>
 
 <svg class="symbole" width="0" height="0" aria-hidden="true">
   <symbol id="i-telefon" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
@@ -56,8 +56,8 @@
   <!-- VORLAGE: Den Text aus einem Rechtstext-Generator (z. B. eRecht24) hier einsetzen.
        Kein selbst geschriebener Rechtstext. Danach den Hinweiskasten entfernen. -->
   <div class="hinweis">
-    <p><strong>Vorlage, noch kein gültiger Text.</strong> Die Impressum für Gartenbau Brandmeier kommt aus einem Rechtstext-Generator oder vom Kunden.</p>
-    <p>Solange diese Seite ein Entwurf von Seitz Webdesign ist, gilt das <a href="/impressum">Impressum von Seitz Webdesign</a>.</p>
+    <p><strong>Vorlage, noch kein gültiger Text. Wird vor der Veröffentlichung von Christian Seitz geprüft.</strong> Das Impressum für Gartenbau Brandmeier kommt aus einem Rechtstext-Generator oder vom Kunden.</p>
+    <p>Solange diese Seite ein Entwurf von Seitz Webdesign ist, gilt das <a href="https://seitz-webdesign.de/impressum">Impressum von Seitz Webdesign</a>.</p>
   </div>
   <p><span class="platzhalter">[RECHTSTEXT aus Generator]</span></p>
 </main>
@@ -68,22 +68,24 @@
 <footer class="fuss">
   <div class="innen">
     <div class="raster">
-      <div class="fuss-firma">
-        <img src="bilder/logo.svg" width="72" height="59" alt="">
-        <p><strong>Gartenbau Brandmeier</strong><br>Garten- und Landschaftsbau<br>Michael Brandmeier<br>Oberndorfer Straße 1<br>85250 Altomünster-Oberzeitlbach</p>
-      </div>
-      <div class="fuss-anruf">
-        <div class="knopf-reihe">
+      <img class="fuss-foto" src="bilder/firmenschild-600.jpg" width="600" height="290" alt="Oranger Pick-up mit dem Firmenschild auf der Tür" loading="lazy">
+      <div>
+        <div class="fuss-firma">
+          <img src="bilder/logo.svg" width="72" height="59" alt="">
+          <p><strong>Gartenbau Brandmeier</strong><br>Garten- und Landschaftsbau<br>Michael Brandmeier<br>Oberndorfer Straße 1<br>85250 Altomünster-Oberzeitlbach</p>
+        </div>
+        <!-- Am Handy ausgeblendet, dort steht die Anrufleiste fest am unteren Rand -->
+        <div class="knopf-reihe fuss-knoepfe">
           <a class="knopf knopf--anruf" href="tel:+4915773604385"><svg aria-hidden="true"><use href="#i-telefon"/></svg>0157 73604385 anrufen</a>
           <a class="knopf" data-whatsapp href="https://wa.me/4915773604385" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-nachricht"/></svg>WhatsApp schreiben</a>
         </div>
-        <ul class="fuss-links">
-          <li><a href="impressum.html">Impressum</a></li>
-          <li><a href="datenschutz.html">Datenschutz</a></li>
-        </ul>
       </div>
     </div>
     <div class="fuss-unten">
+      <ul class="fuss-links">
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+      </ul>
       <span>© 2026 Gartenbau Brandmeier</span>
       <span>Diese Website setzt keine Cookies.</span>
     </div>
@@ -95,5 +97,7 @@
   <a href="tel:+4915773604385"><svg aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
   <a data-whatsapp href="https://wa.me/4915773604385" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-nachricht"/></svg>WhatsApp</a>
 </nav>
+<!-- Anmerkungen zum Entwurf: nur auf der Vorschau sichtbar, vor dem Livegang entfernen (siehe BEARBEITEN.md) -->
+<script src="js/anmerkungen.js" defer></script>
 </body>
 </html>

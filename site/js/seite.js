@@ -4,6 +4,7 @@
    2. Menü auf dem Handy
    3. Ankreuzen im Formular, WhatsApp-Text folgt den Haken
    4. Bodenschnitt: Schicht zum Schritt in der Bildschirmmitte hervorheben
+   4b. Anrufleiste am Handy: erst zeigen, wenn die Knöpfe im Einstieg weg sind
    5. Google-Bewertungen (nur mit Place-ID, Laden erst nach Klick)
    6. Anfrageformular: Prüfung, Versand an data-endpoint oder E-Mail-Programm */
 (function () {
@@ -23,7 +24,7 @@
   }
   hoehenMessen();
   window.addEventListener("resize", hoehenMessen);
-  // anmerken.js adds its button to the banner later, which can change its height
+  // anmerkungen.js adds its button to the banner later, which can change its height
   if (balken && "ResizeObserver" in window) new ResizeObserver(hoehenMessen).observe(balken);
 
   /* ---------- 2. Menü ---------- */
@@ -77,14 +78,15 @@
   var aufbau = document.getElementById("aufbau");
   if (aufbau && "IntersectionObserver" in window) {
     var schritte = Array.prototype.slice.call(aufbau.querySelectorAll(".aufbau__schritte li"));
-    var teile = Array.prototype.slice.call(aufbau.querySelectorAll(".schicht, .grube"));
+    var teile = Array.prototype.slice.call(aufbau.querySelectorAll(".schicht, .grube, .marke"));
     var sichtbar = [];
     var zeigen = function () {
       // Without a step in the middle of the screen the finished terrace stays fully visible
       var nr = sichtbar.length ? Math.max.apply(null, sichtbar) : -1;
       aufbau.classList.toggle("hat-aktiv", nr >= 0);
       schritte.forEach(function (li) { li.classList.toggle("aktiv", +li.dataset.schritt === nr); });
-      teile.forEach(function (g) { g.classList.toggle("an", +g.dataset.schritt === nr); });
+      // A layer can belong to several steps ("4 5": slabs stay lit while the joints are shown)
+      teile.forEach(function (g) { g.classList.toggle("an", g.dataset.schritt.split(" ").indexOf(String(nr)) !== -1); });
     };
     var beobachter = new IntersectionObserver(function (eintraege) {
       eintraege.forEach(function (e) {
@@ -96,6 +98,20 @@
       zeigen();
     }, { rootMargin: "-45% 0px -45% 0px" });
     schritte.forEach(function (li) { beobachter.observe(li); });
+  }
+
+  /* ---------- 4b. Anrufleiste ---------- */
+  var leiste = document.querySelector(".anrufleiste");
+  var einstiegKnoepfe = document.querySelector(".einstieg .knopf-reihe");
+  if (leiste) {
+    if (einstiegKnoepfe && "IntersectionObserver" in window) {
+      // Only toggles visibility, so nothing moves and the hidden links cannot be focused
+      new IntersectionObserver(function (eintraege) {
+        leiste.classList.toggle("an", !eintraege[eintraege.length - 1].isIntersecting);
+      }, { rootMargin: "-64px 0px 0px 0px" }).observe(einstiegKnoepfe);
+    } else {
+      leiste.classList.add("an");
+    }
   }
 
   /* ---------- 5. Google-Bewertungen ---------- */
@@ -165,7 +181,6 @@
   var required = Array.prototype.slice.call(form.querySelectorAll("[required]"));
   var telefon = form.elements.telefon;
   var email = form.elements.email;
-  var kontaktwegFehler = document.getElementById("kontaktweg-error");
 
   function fieldValid(input) {
     if (input.type === "checkbox") return input.checked;
@@ -183,37 +198,43 @@
     else input.removeAttribute("aria-describedby");
   }
 
-  function pruefeFeld(input) {
+  // Error lines only appear or disappear on submit. In between the line keeps its
+  // space, otherwise the submit button would move away under the pointer.
+  function meldung(id, fehler, beimSenden) {
+    var zeile = document.getElementById(id);
+    if (beimSenden) zeile.classList.toggle("platz", fehler);
+    var zeigen = fehler && zeile.classList.contains("platz");
+    zeile.classList.toggle("zeigen", zeigen);
+    return zeigen;
+  }
+
+  function pruefeFeld(input, beimSenden) {
     var ok = fieldValid(input);
-    markieren(input, !ok, input.id + "-error");
+    markieren(input, meldung(input.id + "-error", !ok, beimSenden), input.id + "-error");
     return ok;
   }
 
   // Telefon oder E-Mail: eins von beiden reicht, eine eingetragene E-Mail muss gültig sein
-  function pruefeKontaktweg() {
+  function pruefeKontaktweg(beimSenden) {
     var tel = telefon.value.trim(), mail = email.value.trim();
     var keins = !tel && !mail;
     var mailFalsch = mail !== "" && !emailPattern.test(mail);
-    kontaktwegFehler.parentNode.classList.toggle("has-error", keins);
-    markieren(telefon, keins, keins ? "kontaktweg-error" : null);
-    markieren(email, keins || mailFalsch, keins ? "kontaktweg-error" : (mailFalsch ? "email-error" : null));
-    document.getElementById("email-error").hidden = !mailFalsch;
+    var zeigeKeins = meldung("kontaktweg-error", keins, beimSenden);
+    var zeigeMail = meldung("email-error", mailFalsch, beimSenden);
+    markieren(telefon, zeigeKeins, "kontaktweg-error");
+    markieren(email, zeigeKeins || zeigeMail, zeigeKeins ? "kontaktweg-error" : "email-error");
     if (keins) return telefon;
     if (mailFalsch) return email;
     return null;
   }
 
   required.forEach(function (input) {
-    input.addEventListener(input.type === "checkbox" ? "change" : "blur", function () {
-      var field = input.closest(".field");
-      if ((field && field.classList.contains("has-error")) || input.value.trim()) pruefeFeld(input);
-    });
+    input.addEventListener(input.type === "checkbox" ? "change" : "blur", function () { pruefeFeld(input, false); });
   });
   [telefon, email].forEach(function (input) {
-    input.addEventListener("blur", function () {
-      if (form.dataset.geprueft || email.value.trim()) pruefeKontaktweg();
-    });
+    input.addEventListener("blur", function () { pruefeKontaktweg(false); });
   });
+  submitBtn.disabled = false; // im HTML gesperrt, damit ohne Skript nichts abgeschickt wird
 
   function collect() {
     return {
@@ -260,14 +281,13 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    form.dataset.geprueft = "1";
     statusEl.className = "form-status";
     statusEl.textContent = "";
 
     var ersterFehler = null;
     var reihe = [form.elements.name, "kontaktweg", form.elements.message, form.elements.consent];
     reihe.forEach(function (eintrag) {
-      var falsch = eintrag === "kontaktweg" ? pruefeKontaktweg() : (pruefeFeld(eintrag) ? null : eintrag);
+      var falsch = eintrag === "kontaktweg" ? pruefeKontaktweg(true) : (pruefeFeld(eintrag, true) ? null : eintrag);
       if (falsch && !ersterFehler) ersterFehler = falsch;
     });
     if (ersterFehler) { ersterFehler.focus(); return; }

@@ -8,4 +8,4 @@ Reines HTML, CSS und JavaScript, ohne Build-Schritt. Betreut von Seitz Webdesign
 
 Übernommen am 28.12.2026 aus `MCSmug/seitz-webdesign`, Ordner `site/entwurf/brandmeier` (Stand fc385bf). Dort steht auch der frühere Verlauf. **Ab jetzt wird nur noch hier gearbeitet.** Der Entwurf unter seitz-webdesign.de/entwurf/brandmeier/ wird nicht automatisch mitgeändert.
 
-Das Skript für die Anmerkungen (`/entwurf/anmerken.js`) gibt es nur auf seitz-webdesign.de. In einer lokalen Vorschau fehlt deshalb der Anmerken-Knopf.
+Das Anmerkungs-Werkzeug liegt in `site/js/anmerkungen.js` und `site/css/anmerkungen.css`. Der Knopf erscheint nur lokal und auf `*.netlify.app`. Vor dem Livegang beide Dateien und die Script-Zeilen entfernen.

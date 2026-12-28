@@ -1,0 +1,45 @@
+/* ==============================================================
+   ANMERKUNGEN ZUM ENTWURF – Aussehen (gehört zu js/anmerkungen.js)
+   Werkstatt-Vorlage. Nur Vorschau, vor dem Livegang mit dem Skript entfernen.
+   Farben je Kunde hier anpassen:
+   ============================================================== */
+:root {
+  --anm-akzent: #17231A;   /* Tinte der Seite: Hauptknopf, Markierung */
+  --anm-hell: #E0DED5;   /* Steingrau der Kopfzeile: Zähler. Orange bleibt dem Anrufen vorbehalten */
+  --anm-dunkel: #17231A;   /* Text und Knopf */
+  --anm-flaeche: #F0EFEA;   /* steingraue Flächen im Fenster */
+  --anm-rand: #6F756E;   /* Rahmen des Textfelds */
+}
+.anm-knopf{position:fixed;right:16px;bottom:16px;z-index:9000;display:flex;align-items:center;gap:.5rem;min-height:48px;padding:0 1.1rem;border:0;background:var(--anm-dunkel);color:#fff;font:700 1rem/1 var(--schrift-text,sans-serif);cursor:pointer;box-shadow:0 6px 20px rgb(0 0 0/.25)}
+.anm-knopf b{display:grid;place-items:center;min-width:1.5rem;height:1.5rem;padding:0 .35rem;background:var(--anm-hell);color:var(--anm-dunkel);font-size:.85rem}
+.anm-knopf:active{transform:scale(.97)}
+.anm-knopf:focus-visible,.anm-panel :focus-visible{outline:3px solid var(--anm-hell);outline-offset:2px}
+.anm-hinweis{position:fixed;left:0;right:0;top:0;z-index:9001;padding:.9rem 16px;background:var(--anm-hell);color:var(--anm-dunkel);font:700 1rem/1.3 var(--schrift-text,sans-serif);display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.anm-hinweis button{min-height:44px;padding:0 1rem;border:2px solid var(--anm-dunkel);background:transparent;font:inherit;cursor:pointer}
+.anm-waehlen *{cursor:crosshair!important}
+.anm-ziel{outline:3px dashed var(--anm-akzent)!important;outline-offset:3px}
+.anm-panel{position:fixed;right:16px;bottom:16px;z-index:9002;width:min(26rem,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;padding:1.25rem;background:#fff;color:var(--anm-dunkel);box-shadow:0 12px 40px rgb(0 0 0/.3);font:1rem/1.45 var(--schrift-text,sans-serif)}
+.anm-panel h2{font-size:1.3rem;margin:0 0 .4rem}
+.anm-panel p{margin:0 0 .75rem}
+.anm-stelle{background:var(--anm-flaeche);padding:.5rem .7rem;font-size:.95rem}
+.anm-panel textarea{width:100%;min-height:7rem;padding:.6rem;border:2px solid var(--anm-rand);font:inherit;resize:vertical}
+.anm-reihe{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.anm-reihe button{min-height:44px;padding:0 1rem;border:2px solid var(--anm-dunkel);background:#fff;color:var(--anm-dunkel);font:700 1rem/1 var(--schrift-text,sans-serif);cursor:pointer}
+.anm-reihe .anm-haupt{background:var(--anm-akzent);border-color:var(--anm-akzent);color:#fff}
+.anm-reihe button:active{transform:scale(.97)}
+.anm-liste{list-style:none;padding:0;margin:.5rem 0 0;display:grid;gap:.5rem;font-size:.95rem}
+.anm-liste li{background:var(--anm-flaeche);padding:.5rem .7rem;display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:start}
+.anm-liste button{border:0;background:none;color:var(--anm-akzent);font:inherit;text-decoration:underline;cursor:pointer;min-height:32px}
+@media (prefers-reduced-motion:reduce){.anm-knopf:active,.anm-reihe button:active{transform:none}}
+
+/* Brandmeier: Knopf sitzt in der Entwurfsleiste, nichts wird verdeckt */
+.sw-banner .anm-knopf{position:static;flex:none;min-height:44px;background:#fff;color:var(--anm-dunkel);border-radius:4px;box-shadow:none}
+.anm-hinweis{background:#1F3A68;color:#fff}
+.anm-hinweis button{border-color:#fff;color:#fff}
+.anm-knopf[hidden]{display:flex;visibility:hidden}
+.anm-knopf:focus-visible{outline-color:#fff}
+.anm-panel :focus-visible{outline-color:var(--anm-dunkel)}
+.anm-hinweis :focus-visible{outline:3px solid #fff;outline-offset:2px}
+.anm-panel{z-index:9002;border:2px solid var(--anm-dunkel);border-radius:4px;box-shadow:none}
+.anm-hinweis button,.anm-reihe button{border-radius:4px}
+.anm-liste button{min-height:44px}
